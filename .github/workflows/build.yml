@@ -28,6 +28,11 @@ jobs:
           pip install --upgrade pip
           pip install buildozer cython==0.29.33 virtualenv
 
+      - name: Fix Android SDK Build Tools version
+        run: |
+          sed -i 's/.*android.build_tools_version.*/android.build_tools_version = 34.0.0/' buildozer.spec
+          sed -i 's/.*android.api.*/android.api = 33/' buildozer.spec
+
       - name: Build APK with Buildozer
         run: |
           yes | buildozer android debug
